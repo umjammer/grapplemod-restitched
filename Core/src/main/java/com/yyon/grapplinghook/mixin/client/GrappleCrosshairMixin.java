@@ -5,12 +5,11 @@ import com.yyon.grapplinghook.client.GrappleModClient;
 import com.yyon.grapplinghook.content.item.GrapplehookItem;
 import com.yyon.grapplinghook.content.registry.internal.ModItems;
 import com.yyon.grapplinghook.content.customization.data.HookCustomization;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.InteractionHand;
@@ -34,9 +33,9 @@ public abstract class GrappleCrosshairMixin {
     @Shadow @Final private static Identifier CROSSHAIR_SPRITE;
 
 
-    @Inject(method = "extractCrosshair(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V", shift = At.Shift.AFTER, ordinal = 0))
-    public void renderModCrosshair(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    @Inject(method = "extractCrosshair(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V", shift = At.Shift.AFTER, ordinal = 0))
+    public void renderModCrosshair(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 
         LocalPlayer player = this.minecraft.player;
         ItemStack grapplehookItemStack = null;
@@ -104,7 +103,7 @@ public abstract class GrappleCrosshairMixin {
     @Unique
     private void drawCrosshair(GuiGraphicsExtractor graphics, int x, int y) {
         // The CROSSHAIR pipeline carries the inverting blend that used to be set up by hand.
-        graphics.blitSprite(RenderPipelines.CROSSHAIR, CROSSHAIR_SPRITE, (int) (x - (15.0F/2)), (int) (y - (15.0F/2)), 15, 15);
+        graphics.blitSprite(GuiPipeline.CROSSHAIR, CROSSHAIR_SPRITE, (int) (x - (15.0F/2)), (int) (y - (15.0F/2)), 15, 15);
     }
 
     @Unique

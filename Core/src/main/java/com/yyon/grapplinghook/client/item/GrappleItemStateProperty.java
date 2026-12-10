@@ -15,7 +15,8 @@ import com.yyon.grapplinghook.content.registry.internal.ModItems;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.LivingEntity;
@@ -40,7 +41,7 @@ public record GrappleItemStateProperty(State state) implements ConditionalItemMo
             .xmap(GrappleItemStateProperty::new, GrappleItemStateProperty::state);
 
     public static void register() {
-        ConditionalItemModelProperties.ID_MAPPER.put(GrappleMod.id("state"), MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, GrappleMod.id("state"), MAP_CODEC);
     }
 
     @Override

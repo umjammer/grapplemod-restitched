@@ -47,7 +47,7 @@ public class CustomizationPicker<E extends Enum<E>> extends AbstractButton imple
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks) {
+    protected void extractContents(GuiGraphicsExtractor gui) {
         this.extractDefaultSprite(gui);
         this.extractDefaultLabel(gui.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
         gui.text(

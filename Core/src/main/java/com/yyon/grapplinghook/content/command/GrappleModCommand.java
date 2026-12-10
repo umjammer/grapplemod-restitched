@@ -25,7 +25,9 @@ public class GrappleModCommand {
 
     private static LiteralArgumentBuilder<CommandSourceStack> printOnGround() {
         LiteralArgumentBuilder<CommandSourceStack> result = literal("is_on_ground");
-        result.requires(CommandSourceStack::isPlayer).executes(context -> {
+        // 26.4 only accepts permission checks in requires() (the tree is synced to clients),
+        // so non-player sources are rejected by getPlayerOrException() instead.
+        result.executes(context -> {
             Player player = context.getSource().getPlayerOrException();
 
             if(player.onGround()) {

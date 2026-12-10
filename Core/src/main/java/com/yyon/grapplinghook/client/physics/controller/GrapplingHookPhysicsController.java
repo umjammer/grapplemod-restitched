@@ -405,7 +405,7 @@ private boolean rocketKeyDown = false;
 		// jump
 		if (doJump) {
 			double maxJumpPower = GrappleModCommonConfig.get().getRopeJumpPower();
-			jumpSpeed = Mth.clamp(jumpSpeed, 0.0D, maxJumpPower);
+			jumpSpeed = jumpSpeed < 0.0D ? 0.0D : Math.min(jumpSpeed, maxJumpPower); // Mth.clamp semantics; never throws on a bad config
 
 			this.doJump(entity, jumpSpeed, averagemotiontowards, minSphereVecDist);
 			GrappleModClient.get().resetRopeJumpTime(this.holder.level());
@@ -436,7 +436,7 @@ private boolean rocketKeyDown = false;
 			if (GrappleModClient.get().isMovingSlowly(this.holder))
 				climbDelta /= 0.3D;
 
-			climbDelta = Mth.clamp(climbDelta, -1.0D, 1.0D);
+			climbDelta = Math.clamp(climbDelta, -1.0D, 1.0D);
 
 		}
 		else if (ModKeys.CLIMB_UP.isDown()) { climbDelta = 1.0D; }

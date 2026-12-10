@@ -53,7 +53,7 @@ public class ScrollableViewHolder<T extends SwitchableScreenView> extends Abstra
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 
     }
 

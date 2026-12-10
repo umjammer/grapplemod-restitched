@@ -3,7 +3,7 @@ package com.yyon.grapplinghook.client.gui.widget;
 import com.yyon.grapplinghook.GrappleMod;
 import net.minecraft.client.GameNarrator;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
@@ -24,8 +24,8 @@ public class BackgroundWidget extends AbstractWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, this.getX(), this.getY(), this.width, this.height);
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        graphics.blitSprite(GuiPipeline.TEXTURED, BG_TEXTURE, this.getX(), this.getY(), this.width, this.height);
     }
 
     @Override

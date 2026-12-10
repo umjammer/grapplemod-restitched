@@ -6,6 +6,7 @@ import com.yyon.grapplinghook.client.physics.controller.GrapplingHookPhysicsCont
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.debug.DebugGroup;
 import net.minecraft.client.gui.components.debug.DebugScreenDisplayer;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.world.entity.player.Player;
@@ -20,10 +21,10 @@ import org.jspecify.annotations.Nullable;
 @Environment(EnvType.CLIENT)
 public class GrappleModDebugEntry implements DebugScreenEntry {
 
+    private static final DebugGroup GROUP = DebugGroup.Builder.titled("GrappleMod").build();
+
     @Override
     public void display(DebugScreenDisplayer displayer, @Nullable Level level, @Nullable LevelChunk clientChunk, @Nullable LevelChunk serverChunk) {
-        displayer.addLine("-- GrappleMod Debug");
-
         Player player = Minecraft.getInstance().player;
         int playerId = player != null
                 ? player.getId()
@@ -34,7 +35,7 @@ public class GrappleModDebugEntry implements DebugScreenEntry {
         GrapplingHookPhysicsController ctx = physManager.controllers.get(playerId);
 
         if(ctx == null) {
-            displayer.addLine("Controllers: c=%s".formatted(controllerCount));
+            displayer.addToGroup(GROUP, "Controllers: c=%s".formatted(controllerCount));
             return;
         }
 
@@ -43,8 +44,8 @@ public class GrappleModDebugEntry implements DebugScreenEntry {
                 ? ""
                 : " (inactive)";
 
-        displayer.addLine("Controller: c=%s, t=%s%s".formatted(controllerCount, controllerID, inactiveNotice));
-        displayer.addLine("Duplicates: %s".formatted(ctx.getDuplicates()));
-        displayer.addLine("Motion: %s".formatted(ctx.getCopyOfMotion()));
+        displayer.addToGroup(GROUP, "Controller: c=%s, t=%s%s".formatted(controllerCount, controllerID, inactiveNotice));
+        displayer.addToGroup(GROUP, "Duplicates: %s".formatted(ctx.getDuplicates()));
+        displayer.addToGroup(GROUP, "Motion: %s".formatted(ctx.getCopyOfMotion()));
     }
 }

@@ -10,7 +10,7 @@ public class OutputSlot extends Slot {
     public final IOutputProcessor out;
 
     public OutputSlot(Container container, int slot, int x, int y, IOutputProcessor out) {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Slot.Section.RESULT);
         this.out = out;
     }
 

@@ -4,7 +4,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 public class FadingMultiLineTextWidget extends MultiLineTextWidget {
 
@@ -19,11 +18,11 @@ public class FadingMultiLineTextWidget extends MultiLineTextWidget {
 
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        this.ticksAlive += partialTicks;
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        this.ticksAlive += graphics.partialTicks();
 
         float visibilityLifecycle = 1.3f - (this.ticksAlive / this.maxFadeTicks);
-        float opacity = Mth.clamp(visibilityLifecycle, 0.0f, 1.0f);
+        float opacity = Math.clamp(visibilityLifecycle, 0.0f, 1.0f);
 
         // Very low opacities aren't worth drawing - skip instead.
         if(opacity * 255 < 5)
@@ -33,7 +32,7 @@ public class FadingMultiLineTextWidget extends MultiLineTextWidget {
         // widget picks up the widget's alpha instead.
         float initialAlpha = this.getAlpha();
         this.setAlpha(opacity);
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
+        super.extractWidgetRenderState(graphics);
         this.setAlpha(initialAlpha);
     }
 

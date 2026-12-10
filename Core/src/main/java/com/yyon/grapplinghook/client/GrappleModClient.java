@@ -3,7 +3,9 @@ package com.yyon.grapplinghook.client;
 import com.yyon.grapplinghook.GrappleMod;
 import com.yyon.grapplinghook.client.debug.GrappleModDebugEntry;
 import com.yyon.grapplinghook.client.item.GrappleItemStateProperty;
-import net.minecraft.client.gui.components.debug.DebugScreenEntries;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.core.Registry;
 import com.yyon.grapplinghook.client.network.ClientNetworkReceivers;
 import com.yyon.grapplinghook.client.physics.ClientPhysicsControllerTracker;
 import com.yyon.grapplinghook.client.render.entity.GrapplinghookEntityRenderer;
@@ -19,7 +21,6 @@ import com.yyon.grapplinghook.util.GrappleModUtils;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
@@ -58,14 +59,15 @@ public class GrappleModClient implements ClientModInitializer {
             GrappleMod.LOGGER.info(e);
         }
 
-        EntityRendererRegistry.register(ModEntities.GRAPPLE_HOOK.get(), new GrapplehookEntityRenderFactory());
+        // Client registries stay open until the end of client setup (Fabric API delays their freeze).
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.GRAPPLE_HOOK.get(), new GrapplehookEntityRenderFactory());
 
         ClientNetworkReceivers.registerAll();
 
         ModKeys.registerAll();
         ModEntityLayerIdentifiers.registerAll();
         ModMenuScreens.registerAll();
-        DebugScreenEntries.register(GrappleMod.id("physics"), new GrappleModDebugEntry());
+        Registry.register(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY, GrappleMod.id("physics"), new GrappleModDebugEntry());
 
         this.clientPhysicsControllerTracker = new ClientPhysicsControllerTracker();
         this.registerPropertyOverride();

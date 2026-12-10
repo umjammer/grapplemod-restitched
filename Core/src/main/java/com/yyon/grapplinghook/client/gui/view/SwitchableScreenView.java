@@ -31,7 +31,7 @@ public abstract class SwitchableScreenView extends ContainerObjectSelectionList.
     public abstract void destroy(List<AbstractWidget> widgets);
 
     @Override
-    public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovering, float partialTick) {
+    public void extractContent(GuiGraphicsExtractor graphics, boolean hovering) {
 
     }
 

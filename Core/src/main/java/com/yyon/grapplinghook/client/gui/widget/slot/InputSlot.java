@@ -12,7 +12,7 @@ public class InputSlot extends Slot {
     private final Runnable[] changeListeners;
 
     public InputSlot(Container container, int slot, int x, int y, Predicate<ItemStack> filter, Runnable... onChanged) {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Slot.Section.INPUT);
         this.filter = filter;
         this.changeListeners = onChanged;
     }
